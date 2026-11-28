@@ -24,4 +24,7 @@ void writeGameSummaryReport(const char* filename,
                             int score, int remainingEnergy, int remainingTime,
                             const bool objectives[NUM_OBJECTIVES], bool victory);
 
+void writeResourceLog(const char* filename,
+                      const int* energyLog, const int* timeLog, int count);
+
 #endif // LOGGER_H
