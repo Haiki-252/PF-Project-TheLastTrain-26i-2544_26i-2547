@@ -1,0 +1,25 @@
+===========================================
+      THE LAST TRAIN - MISSION REPORT      
+===========================================
+Outcome          : DEFEAT
+Final Score      : 220 / 520
+Remaining Energy : 0
+Remaining Time   : 33
+
+Objectives Status:
+  [X] Objective 1
+  [X] Objective 2
+  [X] Objective 3
+  [X] Objective 4
+  [X] Objective 5
+  [X] Objective 6
+  [X] Objective 7
+  [X] Objective 8
+  [X] Objective 9
+  [X] Objective 10
+  [X] Objective 11
+  [X] Objective 12
+  [ ] Objective 13
+  [ ] Objective 14
+  [ ] Objective 15
+  [X] Objective 16
