@@ -110,4 +110,81 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
 // const roomEntities means the function cannot modify the room's objects
 // entityCount tells how many objects are present in the room
 void renderRoomDetails(int floor, int room,
-                       const char
+                       const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
+                       int entityCount) {
+    std::cout << " You can see: ";
+
+    int shown = 0;
+    for (int i = 0; i < entityCount; i++) {
+        char symbol = roomEntities[floor][room][i];
+        if (symbol == ENT_CLUE_4 || symbol == ENT_CLUE_2 || symbol == ENT_CLUE_7) {
+            continue;   // hidden clue, skip it
+        }
+        if (shown > 0) {
+            std::cout << ", ";
+        }
+        std::cout << getEntityName(symbol) << " (" << symbol << ")";
+        shown++;
+    }
+
+    if (shown == 0) {
+        std::cout << "nothing special";
+    }
+    std::cout << "\n";
+}
+
+// Draws the building with Floor 5 at the top. P shows where the player is
+void renderAsciiBuilding(int playerFloor, int playerRoom) {
+    std::cout << "\n          BUILDING MAP (P = you)\n";
+    std::cout << "      +------+------+------+------+\n";
+
+    for (int f = NUM_FLOORS - 1; f >= 0; f--) {
+        std::cout << "  F" << f + 1 << "  |";
+        for (int r = 0; r < ROOMS_PER_FLOOR; r++) {
+            if (f == playerFloor && r == playerRoom) {
+                std::cout << "  P   |";
+            } else {
+                std::cout << "  R" << r + 1 << "  |";
+            }
+        }
+        std::cout << "\n      +------+------+------+------+\n";
+    }
+
+    std::cout << "  Stairs: F1-R1/F2-R1/F3-R1 and F4-R1/F5-R1\n";
+    std::cout << "  Lift 1: F1 and F2 (R2, R3)   Lift 2: F2, F4, F5 (R4)\n";
+}
+
+// Shows every goal with [x] if done or [ ] if not done yet
+void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]) {
+    const char* goalNames[NUM_OBJECTIVES] = {
+        "Master Key collected",
+        "Clue digit 4 found",
+        "Clue digit 2 found",
+        "Clue digit 7 found",
+        "Cabinet unlocked",
+        "Train Key acquired",
+        "Fuse collected",
+        "Fuse installed",
+        "Lift Pass collected",
+        "Lift 2 working",
+        "Passenger rescued",
+        "Cat Carrier collected",
+        "Cat secured",
+        "Train prepared",
+        "Mission won",
+        "Mission failed"
+    };
+
+    std::cout << "\n GOALS\n";
+    for (int i = 0; i < NUM_OBJECTIVES; i++) {
+        if (i == OBJ_MISSION_FAILED) {
+            continue;   // not a goal, so not shown in the list
+        }
+        if (objectives[i]) {
+            std::cout << "  [x] ";
+        } else {
+            std::cout << "  [ ] ";
+        }
+        std::cout << goalNames[i] << "\n";
+    }
+}
