@@ -115,7 +115,7 @@ bool loadBuildingMap(const char* filename,
             for (int col = startCol; col < endCol && col < itemLen; col++) // Scan all columns belonging to room r
             {
                 char ch = itemLine[col]; // Get the character at this column
-                if (ch == ' ' || ch == '|' || ch == '\r' || ch == '\n') // Ignore spaces, box walls '|', and line breaks
+                if (ch == ' ' || ch == '.' || ch == '|' || ch == '\r' || ch == '\n') // Ignore spaces, box walls '|', and line breaks
                 {
                     continue; // Move to the next character
                 }
@@ -144,13 +144,13 @@ bool loadInitialState(const char* filename,
         return false;
     }
     // Initialize defaults safely
-    playerFloor = -1; // -1 means the player will choose their starting floor later
-    playerRoom = -1;  // -1 means the player will choose their starting room later
+    playerFloor = 0; // default value
+    playerRoom = 0;  
     energy = 100;
-    time = 50;
+    time = 100;
     score = 0;
     inventoryCount = 0;  // Start with an empty bag (0 items)
-    emergencyTripsLeft = 3; // Default emergency Lift 2 trips
+    emergencyTripsLeft = 0; // Default emergency Lift 2 trips
     for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++)  // Loop through all 10 bag slots
     {
         inventory[i] = ENT_NONE;  // Mark every bag slot as empty
@@ -182,8 +182,8 @@ bool loadInitialState(const char* filename,
             //skips any space after the colon soo val points to the first non-space character after "START_ROOM:"
             if (strncmp(val, "PLAYER_SELECTS", 14) == 0)  // Check if value is "PLAYER_SELECTS"
             { 
-                playerFloor = -1;
-                playerRoom = -1;  
+                playerFloor = 0;
+                playerRoom = 0;  
             }
             //-1 values signal to main_core.cpp that the game should prompt the user to pick a starting floor/room and validate it with validateStartingRoom()
             else if (val[0] == 'F' && val[1] >= '1' && val[1] <= '5' &&  // Otherwise check if a fixed room like "F1-R1" is given
