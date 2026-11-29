@@ -74,7 +74,7 @@ int main() {
             std::cout << "Invalid starting room. Please enter a valid room from F1-R1 to F5-R4.\n";
             continue;
         }
-        if (validateStartingRoom(chosenFloor, chosenRoom, horizontalConn)) {
+        if (!validateStartingRoom(chosenFloor, chosenRoom, horizontalConn)) {
             std::cout << "F" << (chosenFloor + 1) << "-R" << (chosenRoom + 1)<< " cannot reach all mission goals. Try another room.\n";
             continue;
         }
