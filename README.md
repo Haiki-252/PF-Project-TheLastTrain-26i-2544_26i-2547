@@ -8,7 +8,7 @@ It uses only plain `int`, `char`, `bool`, arrays, pointers and references. There
 
 ## Build and run
 ```bash
-g++ -std=c++17 -Wall -Wextra -Iinclude src/*/*.cpp -o last_train
+g++ -std=c++17 -Wall -Wextra -Iinclude src/core/*.cpp -o last_train
 ./last_train
 ```
 Run it from the project folder, because the game reads `data/building.txt` and `data/initial-state.txt`
