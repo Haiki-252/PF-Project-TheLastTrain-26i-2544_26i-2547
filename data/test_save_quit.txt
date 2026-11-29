@@ -1,0 +1,6 @@
+F1-R1
+inspect
+move F1-R2
+collect <
+save
+quit

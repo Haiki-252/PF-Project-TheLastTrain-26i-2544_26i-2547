@@ -1,0 +1,20 @@
+F3-R1
+move F3-R2
+move F2-R1
+move F1-R1
+move F1-R2
+move F2-R3
+move F2-R4
+move F4-R4
+move F9-R9
+move
+fly away
+collect
+use
+unlock 000
+unlock abc
+collect <
+use <
+inspect
+inspect
+quit
