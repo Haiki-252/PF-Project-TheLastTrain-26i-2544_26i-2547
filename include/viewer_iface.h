@@ -15,4 +15,7 @@ void renderRoomDetails(int floor, int room,
 void renderAsciiBuilding(int playerFloor, int playerRoom);
 void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES]);
 
+// Added: name of a room, e.g. getRoomName(2, 1) gives "Security Vestibule"
+const char* getRoomName(int floor, int room);
+
 #endif // VIEWER_IFACE_H
